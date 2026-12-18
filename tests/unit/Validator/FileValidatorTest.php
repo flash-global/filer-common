@@ -3,7 +3,7 @@
 namespace Tests\Fei\Service\Filer\Validator;
 
 use Codeception\Test\Unit;
-use Codeception\Util\Stub;
+use Codeception\Stub;
 use Doctrine\Common\Collections\ArrayCollection;
 use Fei\Entity\AbstractEntity;
 use Fei\Entity\Validator\Exception;
@@ -48,9 +48,11 @@ class FileValidatorTest extends Unit
     {
         $validator = new FileValidator();
 
-        $this->setExpectedException(Exception::class, 'The entity to validate must be an instance of ' . File::class);
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('The entity to validate must be an instance of ' . File::class);
 
-        $validator->validate($this->getMockBuilder(AbstractEntity::class)->getMockForAbstractClass());
+        $validator->validate(new class extends AbstractEntity {
+        });
     }
 
     public function testValidateUuid()

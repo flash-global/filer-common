@@ -3,7 +3,7 @@
 namespace Tests\Fei\Service\Filer\Entity;
 
 use Codeception\Test\Unit;
-use Codeception\Util\Stub;
+use Codeception\Stub;
 use Doctrine\Common\Collections\ArrayCollection;
 use Fei\Service\Filer\Entity\Context;
 use Fei\Service\Filer\Entity\File;
@@ -15,6 +15,8 @@ use Fei\Service\Filer\Entity\File;
  */
 class FileTest extends Unit
 {
+    use \LegacyAttributeAssertions;
+
     public function testIdAccessors()
     {
         $file = new File();
@@ -128,14 +130,14 @@ class FileTest extends Unit
 
     public function testAddingContext()
     {
-        $collection = $this->getMockBuilder(ArrayCollection::class)->setMethods(['add'])->getMock();
+        $collection = $this->getMockBuilder(ArrayCollection::class)->onlyMethods(['add'])->getMock();
         $collection->expects($this->once())->method('add');
 
         $file = Stub::make(File::class, [
             'getContexts' => $collection
         ]);
 
-        $context = $this->getMockBuilder(Context::class)->setMethods(['setFile'])->getMock();
+        $context = $this->getMockBuilder(Context::class)->onlyMethods(['setFile'])->getMock();
         $context->expects($this->once())->method('setfile');
 
         $return = $file->addContext($context);
