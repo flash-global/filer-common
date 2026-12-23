@@ -31,7 +31,7 @@
   },
   "require": {
     "php": "^8.4",
-    "fei/entities": "dev-migration-php-8.5",
+    "fei/entities": "^3.0",
     "league/fractal": "^0.20.2 || ^0.21.0",
     "doctrine/common": "^3.5",
     "doctrine/collections": "^3.1"
