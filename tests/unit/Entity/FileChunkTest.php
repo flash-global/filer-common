@@ -13,6 +13,8 @@ use Fei\Service\Filer\Entity\FileChunk;
  */
 class FileChunkTest extends Unit
 {
+    use \LegacyAttributeAssertions;
+
     public function testAccessors()
     {
         $this->testOneAccessors('uuid', 'fake-uuid');

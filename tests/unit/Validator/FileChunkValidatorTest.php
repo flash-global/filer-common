@@ -3,7 +3,7 @@
 namespace Tests\Fei\Service\Filer\Validator;
 
 use Codeception\Test\Unit;
-use Codeception\Util\Stub;
+use Codeception\Stub;
 use Doctrine\Common\Collections\ArrayCollection;
 use Fei\Entity\AbstractEntity;
 use Fei\Entity\Validator\Exception;
@@ -23,13 +23,13 @@ class FileChunkValidatorTest extends Unit
     public function testValidate()
     {
         $validator = Stub::make(FileChunkValidator::class, [
-            'validateUuid' => Stub::once(function () { return true;}),
-            'validateTotalChunkNumber' => Stub::once(function () { return true;}),
-            'validateChunkPosition' => Stub::once(function () { return true;}),
-            'validateOctets' => Stub::once(function () { return true;}),
-            'validateMd5' => Stub::once(function () { return true;}),
-            'validateChunk' => Stub::once(function () { return true;}),
-            'validateTtl' => Stub::once(function () { return true;}),
+            'validateUuid' => \Codeception\Stub\Expected::once(function () { return true;}),
+            'validateTotalChunkNumber' => \Codeception\Stub\Expected::once(function () { return true;}),
+            'validateChunkPosition' => \Codeception\Stub\Expected::once(function () { return true;}),
+            'validateOctets' => \Codeception\Stub\Expected::once(function () { return true;}),
+            'validateMd5' => \Codeception\Stub\Expected::once(function () { return true;}),
+            'validateChunk' => \Codeception\Stub\Expected::once(function () { return true;}),
+            'validateTtl' => \Codeception\Stub\Expected::once(function () { return true;}),
             'getErrors' => [],
         ]);
 
@@ -40,9 +40,11 @@ class FileChunkValidatorTest extends Unit
     {
         $validator = new FileChunkValidator();
 
-        $this->setExpectedException(Exception::class, 'The entity to validate must be an instance of ' . FileChunk::class);
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('The entity to validate must be an instance of ' . FileChunk::class);
 
-        $validator->validate($this->getMockBuilder(AbstractEntity::class)->getMockForAbstractClass());
+        $validator->validate(new class extends AbstractEntity {
+        });
     }
 
     public function testValidateUuid()

@@ -8,6 +8,8 @@ use Fei\Service\Filer\Entity\File;
 
 class ContextTest extends Unit
 {
+    use \LegacyAttributeAssertions;
+
     public function testId()
     {
         $context = new Context();
